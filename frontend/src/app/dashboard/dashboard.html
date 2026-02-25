@@ -1,0 +1,37 @@
+
+<h1>If you can see this, the component is working!</h1>
+<table border="1" *ngIf="candidates.length > 0">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Sender Email</th>
+      <th>Sender Name</th>
+      <th>Subject</th>
+      <th>Received At</th>
+      <th>Filename</th>
+      <th>File Type</th>
+      <th>Classification</th>
+      <th>Extracted Text</th>
+      <th>Char Count</th>
+      <th>Processed At</th>
+      <th>Actions</th> </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let c of candidates">
+      <td>{{ c.id }}</td>
+      <td>{{ c.sender_email }}</td>
+      <td>{{ c.sender_name }}</td>
+      <td>{{ c.subject }}</td>
+      <td>{{ c.received_at | date:'short' }}</td>
+      <td>{{ c.filename }}</td>
+      <td>{{ c.file_type }}</td>
+      <td>{{ c.classification }}</td>
+      <td title="{{ c.extracted_text }}">{{ c.extracted_text | slice:0:50 }}...</td>
+      <td>{{ c.char_count }}</td>
+      <td>{{ c.processed_at | date:'short' }}</td>
+      <td>
+        <button (click)="accept(c.id)">Accept</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
